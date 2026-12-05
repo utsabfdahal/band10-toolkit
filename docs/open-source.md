@@ -26,6 +26,12 @@ Dates below are repository **last push** dates from the forge API unless a relea
 | [m0tral/MiWatchEmulator](https://github.com/m0tral/MiWatchEmulator) | Windows Xiaomi Watch S3 system emulator, EasyFace handoff | Binary distribution, no license | 2025-03-13; release 1.0 | **No fidelity proof for Band 10** | Much closer than a static preview; ADB/system shell | Emulates Watch S3/NuttX environment, not o66 hardware; proprietary bundle |
 | [m0tral/MiWatchLuaWatchfaces](https://github.com/m0tral/MiWatchLuaWatchfaces) | Lua face examples for Vela/NuttX devices | Lua, no license | 2025-07-16 | No explicit Band 10 | Advanced script-face reference | Targets Band 8 Pro/Watch S3; firmware/API portability uncertain |
 
+### External test vector for the standard Band 10
+
+[Rivage 1.0.1 by Norulab](https://github.com/Norulab/astrobox-resource-979878760101/releases/tag/v1.0.1) is an author-published, native-backend `o66` example with separate active and always-on records. The release contains the compiled face, both previews and the digit license. The `.face` and `.bin` downloads are identical (222,806 bytes, SHA-256 `061dbc6780a3ea26105664b07feaac14607fd2f2bb737b80158628619120af1e`).
+
+With toolkit revision `015545f`, run `npm run band10 -- inspect norulab-rivage-band10.face`. Expect five active elements (background, hours, minutes, day and month) and two always-on elements (hours and minutes). The inspector displays the first nine characters of the embedded ID, `979878760`. AstroBox and OronBox read the full ID, `979878760101`. Running `npm run band10 -- unpack norulab-rivage-band10.face output` extracts seven widgets and 34 images. The author verified the file in software. Transfer to a physical band is untested.
+
 ## Installation, protocol, and distribution projects
 
 | Project | Purpose | Language/license | Last update | Band 10 | Pros | Cons |
